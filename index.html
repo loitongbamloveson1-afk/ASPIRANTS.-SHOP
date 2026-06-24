@@ -1,243 +1,408 @@
-<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/assets/styles-9Nl2kPcx.css" data-precedence="default"/><title>ASPIRANTS. SHOP — Mobile Legends Diamonds Top-Up (India)</title><meta name="author" content="Lovable"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary"/><meta name="twitter:site" content="@Lovable"/><meta name="twitter:title" content="ASPIRANTS. SHOP"/><meta name="twitter:description" content="Your ultimate destination for Mobile Legends diamonds top-up with lightning-fast delivery."/><meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0d8516d0-2b44-45f1-bbab-40f58899850c/id-preview-19a83114--f790c969-0b14-433d-9be6-8c9456ec9bf0.lovable.app-1781657188686.png"/><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0d8516d0-2b44-45f1-bbab-40f58899850c/id-preview-19a83114--f790c969-0b14-433d-9be6-8c9456ec9bf0.lovable.app-1781657188686.png"/><meta name="description" content="Fast, secure manual top-ups for Mobile Legends: Bang Bang. Choose your diamond pack, pay via UPI or QR, and get recharged in minutes."/><meta property="og:title" content="ASPIRANTS. SHOP — MLBB Diamonds"/><meta property="og:description" content="Quick MLBB diamond top-ups with secure manual delivery."/><link rel="modulepreload" href="/assets/index-BWwyZ2bF.js"/><link rel="modulepreload" href="/assets/useRouter-D-xeXV9i.js"/><link rel="modulepreload" href="/assets/route-QoAbEAHG.js"/><link rel="modulepreload" href="/assets/_authenticated-B7sPVayz.js"/><link rel="modulepreload" href="/assets/createLucideIcon-DA9T4tEA.js"/><link rel="modulepreload" href="/assets/gem-NZYLSdUs.js"/><link rel="modulepreload" href="/assets/use-auth-CV_RyXji.js"/>
-<style>
-	@font-face {
-		font-family: 'CameraPlainVariable';
-		src: url('https://cdn.gpteng.co/mcp-widgets/v1/fonts/CameraPlainVariable.woff2') format('woff2');
-		font-weight: 100 900;
-		font-style: normal;
-		font-display: swap;
-	}
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
 
-	#lovable-badge {
-		--badge-bg: #1b1b1b;
-		--badge-text: #c5c1b9;
-		--badge-text-hover: #dcdad5;
-		--badge-radius: 6px;
-		--badge-padding: 8px;
-		--badge-gap: 6px;
-		--badge-shadow: 
-			0 0 0 1px rgba(0, 0, 0, 0.88),
-			0 1px 0 0 rgba(0, 0, 0, 0.04),
-			0 2px 2px -1px rgba(0, 0, 0, 0.08),
-			0 4px 4px -2px rgba(0, 0, 0, 0.08),
-			0 8px 8px -4px rgba(0, 0, 0, 0.08),
-			0 16px 16px -8px rgba(0, 0, 0, 0.08);
-		--badge-transition-duration: 0.2s;
-		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
-		--focus-color: #575ECF;
-		--focus-offset: 2px;
-		--focus-width: 2px;
-		
-		position: fixed;
-		bottom: 12px;
-		right: 12px;
-		height: 24px;
-		display: flex;
-		align-items: center;
-		z-index: 1000000;
-		background-color: var(--badge-bg) !important;
-		color: var(--badge-text) !important;
-		border-radius: var(--badge-radius);
-		box-shadow: var(--badge-shadow) !important;
-		font-size: 12px;
-		font-family: CameraPlainVariable, "CameraPlainVariable Fallback", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-		font-weight: 400 !important;
-		text-transform: none !important;
-		font-feature-settings: normal !important;
-		transform: translateZ(0);
-		will-change: transform, opacity;
-	}
+@custom-variant dark (&:is(.dark *));
 
-	#lovable-badge-cta {
-		display: flex;
-		align-items: center;
-		gap: var(--badge-gap);
-		padding: 0 var(--badge-padding);
-		height: 100%;
-		color: inherit;
-		text-decoration: none;
-		white-space: nowrap;
-		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
-		transition: 
-			background-color var(--badge-transition-duration) ease,
-			color var(--badge-transition-duration) ease,
-			transform 0.1s ease;
-	}
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
 
-	#lovable-badge-cta:hover {
-		background: rgba(255, 255, 255, 0.04);
-		color: var(--badge-text-hover);
-	}
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
 
-	#lovable-badge-cta:active {
-		transform: scale(0.98);
-	}
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.99 0.005 240);
+  --foreground: oklch(0.18 0.04 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 250);
+  --primary: oklch(0.55 0.18 245);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.02 230);
+  --secondary-foreground: oklch(0.25 0.08 250);
+  --muted: oklch(0.96 0.01 240);
+  --muted-foreground: oklch(0.5 0.03 250);
+  --accent: oklch(0.72 0.15 220);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.015 240);
+  --input: oklch(0.94 0.015 240);
+  --ring: oklch(0.6 0.18 240);
+  --chart-1: oklch(0.55 0.18 245);
+  --chart-2: oklch(0.72 0.15 220);
+  --chart-3: oklch(0.45 0.18 260);
+  --chart-4: oklch(0.8 0.12 210);
+  --chart-5: oklch(0.65 0.2 235);
+  --sidebar: oklch(0.99 0.005 240);
+  --sidebar-foreground: oklch(0.18 0.04 250);
+  --sidebar-primary: oklch(0.55 0.18 245);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.96 0.02 230);
+  --sidebar-accent-foreground: oklch(0.25 0.08 250);
+  --sidebar-border: oklch(0.92 0.015 240);
+  --sidebar-ring: oklch(0.6 0.18 240);
 
-	#lovable-badge-cta:focus {
-		outline: none;
-	}
+  --brand-blue: oklch(0.55 0.18 245);
+  --brand-cyan: oklch(0.78 0.14 210);
+  --gradient-brand: linear-gradient(135deg, oklch(0.55 0.18 245), oklch(0.78 0.14 210));
+  --gradient-brand-soft: linear-gradient(135deg, oklch(0.55 0.18 245 / 0.08), oklch(0.78 0.14 210 / 0.12));
+  --shadow-soft: 0 8px 24px -8px oklch(0.55 0.18 245 / 0.18);
+  --shadow-card: 0 4px 16px -6px oklch(0.4 0.1 250 / 0.12);
+  --shadow-glow: 0 0 0 3px oklch(0.55 0.18 245 / 0.18), 0 12px 28px -10px oklch(0.55 0.18 245 / 0.35);
+}
 
-	#lovable-badge-cta:focus-visible {
-		outline: var(--focus-width) solid var(--focus-color);
-		outline-offset: var(--focus-offset);
-		z-index: 1;
-	}
+@utility btn-gradient {
+  background-image: var(--gradient-brand);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  &:hover {
+    filter: brightness(1.05);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-1px);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+  &:disabled {
+    background-image: none;
+    background-color: oklch(0.9 0.01 240);
+    color: oklch(0.55 0.02 250);
+    box-shadow: none;
+    cursor: not-allowed;
+    filter: none;
+    transform: none;
+  }
+}
 
-	#lovable-badge-text {
-		line-height: 1;
-	}
+@utility card-soft {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
 
-	#lovable-badge-divider {
-		width: 1px;
-		height: 24px;
-		background-color: rgba(255, 255, 255, 0.04);
-		flex-shrink: 0;
-	}
+@utility card-selected {
+  border-color: var(--brand-blue);
+  box-shadow: var(--shadow-glow);
+  background-image: var(--gradient-brand-soft);
+}
 
-	#lovable-badge-close {
-		width: 24px;
-		height: 24px;
-		min-width: 24px;
-		min-height: 24px;
-		cursor: pointer;
-		background: none;
-		border: none;
-		padding: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
-		flex-shrink: 0;
-		transition: 
-			background-color var(--badge-transition-duration) ease,
-			transform 0.1s ease;
-	}
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
 
-	#lovable-badge-close:hover {
-		background: rgba(255, 255, 255, 0.04);
-	}
+/* ============ PREMIUM THEMES ============ */
 
-	#lovable-badge-close:active {
-		transform: scale(0.92);
-	}
+.theme-dark {
+  --background: oklch(0.16 0.03 260);
+  --foreground: oklch(0.97 0.01 250);
+  --card: oklch(0.22 0.04 260);
+  --card-foreground: oklch(0.97 0.01 250);
+  --popover: oklch(0.22 0.04 260);
+  --popover-foreground: oklch(0.97 0.01 250);
+  --primary: oklch(0.72 0.18 250);
+  --primary-foreground: oklch(0.12 0.02 260);
+  --secondary: oklch(0.28 0.04 260);
+  --secondary-foreground: oklch(0.97 0.01 250);
+  --muted: oklch(0.26 0.03 260);
+  --muted-foreground: oklch(0.72 0.03 250);
+  --accent: oklch(0.78 0.14 210);
+  --accent-foreground: oklch(0.12 0.02 260);
+  --border: oklch(0.32 0.04 260);
+  --input: oklch(0.3 0.04 260);
+  --ring: oklch(0.72 0.18 250);
+  --brand-blue: oklch(0.72 0.18 250);
+  --brand-cyan: oklch(0.82 0.14 210);
+  --gradient-brand: linear-gradient(135deg, oklch(0.6 0.2 255), oklch(0.8 0.15 210));
+  --gradient-brand-soft: linear-gradient(135deg, oklch(0.6 0.2 255 / 0.15), oklch(0.8 0.15 210 / 0.18));
+  --shadow-soft: 0 8px 24px -8px oklch(0 0 0 / 0.5);
+  --shadow-card: 0 4px 16px -6px oklch(0 0 0 / 0.45);
+  --shadow-glow: 0 0 0 3px oklch(0.72 0.18 250 / 0.3), 0 12px 28px -10px oklch(0.72 0.18 250 / 0.5);
+}
 
-	#lovable-badge-close:focus {
-		outline: none;
-	}
+.theme-sakura {
+  --background: oklch(0.98 0.015 350);
+  --foreground: oklch(0.25 0.08 350);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.08 350);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.08 350);
+  --primary: oklch(0.68 0.18 350);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.03 350);
+  --secondary-foreground: oklch(0.35 0.1 350);
+  --muted: oklch(0.96 0.02 350);
+  --muted-foreground: oklch(0.55 0.06 350);
+  --accent: oklch(0.82 0.12 30);
+  --accent-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.03 350);
+  --input: oklch(0.94 0.025 350);
+  --ring: oklch(0.68 0.18 350);
+  --brand-blue: oklch(0.68 0.18 350);
+  --brand-cyan: oklch(0.85 0.12 20);
+  --gradient-brand: linear-gradient(135deg, oklch(0.7 0.2 350), oklch(0.85 0.12 30));
+  --gradient-brand-soft: linear-gradient(135deg, oklch(0.7 0.2 350 / 0.1), oklch(0.85 0.12 30 / 0.14));
+  --shadow-soft: 0 8px 24px -8px oklch(0.68 0.18 350 / 0.25);
+  --shadow-card: 0 4px 16px -6px oklch(0.5 0.1 350 / 0.15);
+  --shadow-glow: 0 0 0 3px oklch(0.68 0.18 350 / 0.2), 0 12px 28px -10px oklch(0.68 0.18 350 / 0.4);
+}
 
-	#lovable-badge-close:focus-visible {
-		outline: var(--focus-width) solid var(--focus-color);
-		outline-offset: calc(var(--focus-offset) * -1);
-		z-index: 1;
-	}
+.theme-neon {
+  --background: oklch(0.12 0.03 280);
+  --foreground: oklch(0.97 0.02 180);
+  --card: oklch(0.18 0.05 280);
+  --card-foreground: oklch(0.97 0.02 180);
+  --popover: oklch(0.18 0.05 280);
+  --popover-foreground: oklch(0.97 0.02 180);
+  --primary: oklch(0.82 0.25 150);
+  --primary-foreground: oklch(0.1 0.02 280);
+  --secondary: oklch(0.24 0.07 290);
+  --secondary-foreground: oklch(0.97 0.02 180);
+  --muted: oklch(0.22 0.05 280);
+  --muted-foreground: oklch(0.75 0.06 180);
+  --accent: oklch(0.78 0.27 320);
+  --accent-foreground: oklch(0.1 0.02 280);
+  --border: oklch(0.35 0.12 290);
+  --input: oklch(0.28 0.08 285);
+  --ring: oklch(0.82 0.25 150);
+  --brand-blue: oklch(0.82 0.25 150);
+  --brand-cyan: oklch(0.78 0.27 320);
+  --gradient-brand: linear-gradient(135deg, oklch(0.82 0.25 150), oklch(0.78 0.27 320));
+  --gradient-brand-soft: linear-gradient(135deg, oklch(0.82 0.25 150 / 0.18), oklch(0.78 0.27 320 / 0.18));
+  --shadow-soft: 0 8px 28px -6px oklch(0.82 0.25 150 / 0.5);
+  --shadow-card: 0 4px 16px -6px oklch(0 0 0 / 0.5);
+  --shadow-glow: 0 0 0 3px oklch(0.82 0.25 150 / 0.35), 0 12px 32px -8px oklch(0.78 0.27 320 / 0.55);
+}
 
-	#lovable-badge-close svg path {
-		fill: var(--badge-text);
-		transition: fill var(--badge-transition-duration) ease;
-	}
+.theme-cyber {
+  --background: oklch(0.1 0.02 260);
+  --foreground: oklch(0.95 0.05 90);
+  --card: oklch(0.16 0.04 265);
+  --card-foreground: oklch(0.95 0.05 90);
+  --popover: oklch(0.16 0.04 265);
+  --popover-foreground: oklch(0.95 0.05 90);
+  --primary: oklch(0.85 0.18 85);
+  --primary-foreground: oklch(0.1 0.02 260);
+  --secondary: oklch(0.22 0.05 270);
+  --secondary-foreground: oklch(0.95 0.05 90);
+  --muted: oklch(0.2 0.04 265);
+  --muted-foreground: oklch(0.72 0.08 85);
+  --accent: oklch(0.65 0.27 0);
+  --accent-foreground: oklch(0.99 0 0);
+  --border: oklch(0.3 0.08 270);
+  --input: oklch(0.25 0.06 268);
+  --ring: oklch(0.85 0.18 85);
+  --brand-blue: oklch(0.85 0.18 85);
+  --brand-cyan: oklch(0.65 0.27 0);
+  --gradient-brand: linear-gradient(135deg, oklch(0.85 0.18 85), oklch(0.65 0.27 0));
+  --gradient-brand-soft: linear-gradient(135deg, oklch(0.85 0.18 85 / 0.15), oklch(0.65 0.27 0 / 0.15));
+  --shadow-soft: 0 8px 24px -8px oklch(0.85 0.18 85 / 0.4);
+  --shadow-card: 0 4px 16px -6px oklch(0 0 0 / 0.55);
+  --shadow-glow: 0 0 0 3px oklch(0.85 0.18 85 / 0.3), 0 12px 28px -10px oklch(0.65 0.27 0 / 0.45);
+}
 
-	#lovable-badge-close:hover svg path {
-		fill: var(--badge-text-hover);
-	}
+.theme-gradient {
+  --background: oklch(0.97 0.025 310);
+  --foreground: oklch(0.2 0.06 290);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.06 290);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.06 290);
+  --primary: oklch(0.62 0.22 300);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.04 310);
+  --secondary-foreground: oklch(0.3 0.1 295);
+  --muted: oklch(0.96 0.025 310);
+  --muted-foreground: oklch(0.5 0.06 295);
+  --accent: oklch(0.7 0.2 25);
+  --accent-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.04 310);
+  --input: oklch(0.93 0.035 310);
+  --ring: oklch(0.62 0.22 300);
+  --brand-blue: oklch(0.62 0.22 300);
+  --brand-cyan: oklch(0.72 0.2 25);
+  --gradient-brand: linear-gradient(135deg, oklch(0.62 0.22 300), oklch(0.7 0.22 25), oklch(0.8 0.18 60));
+  --gradient-brand-soft: linear-gradient(135deg, oklch(0.62 0.22 300 / 0.12), oklch(0.7 0.22 25 / 0.12));
+  --shadow-soft: 0 8px 24px -8px oklch(0.62 0.22 300 / 0.3);
+  --shadow-card: 0 4px 16px -6px oklch(0.4 0.1 300 / 0.18);
+  --shadow-glow: 0 0 0 3px oklch(0.62 0.22 300 / 0.22), 0 12px 28px -10px oklch(0.7 0.2 25 / 0.4);
+}
 
-	@media (prefers-reduced-motion: reduce) {
-		#lovable-badge-cta,
-		#lovable-badge-close,
-		#lovable-badge-close svg path {
-			transition: none;
-		}
-		
-		#lovable-badge-cta:active,
-		#lovable-badge-close:active {
-			transform: none;
-		}
-	}
+.theme-midnight {
+  --background: oklch(0.08 0.02 250);
+  --foreground: oklch(0.95 0.01 250);
+  --card: oklch(0.14 0.03 255);
+  --card-foreground: oklch(0.95 0.01 250);
+  --popover: oklch(0.14 0.03 255);
+  --popover-foreground: oklch(0.95 0.01 250);
+  --primary: oklch(0.65 0.18 270);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.2 0.04 260);
+  --secondary-foreground: oklch(0.95 0.01 250);
+  --muted: oklch(0.18 0.03 258);
+  --muted-foreground: oklch(0.68 0.03 250);
+  --accent: oklch(0.6 0.22 290);
+  --accent-foreground: oklch(0.99 0 0);
+  --border: oklch(0.25 0.05 260);
+  --input: oklch(0.22 0.04 260);
+  --ring: oklch(0.65 0.18 270);
+  --brand-blue: oklch(0.65 0.18 270);
+  --brand-cyan: oklch(0.6 0.22 290);
+  --gradient-brand: linear-gradient(135deg, oklch(0.5 0.2 265), oklch(0.6 0.22 290));
+  --gradient-brand-soft: linear-gradient(135deg, oklch(0.5 0.2 265 / 0.18), oklch(0.6 0.22 290 / 0.18));
+  --shadow-soft: 0 8px 24px -8px oklch(0 0 0 / 0.55);
+  --shadow-card: 0 4px 16px -6px oklch(0 0 0 / 0.5);
+  --shadow-glow: 0 0 0 3px oklch(0.65 0.18 270 / 0.32), 0 12px 28px -10px oklch(0.6 0.22 290 / 0.5);
+}
 
-	@media (prefers-contrast: high) {
-		#lovable-badge {
-			--badge-bg: #000;
-			--badge-text: #fff;
-			--badge-text-hover: #fff;
-			border: 2px solid currentColor;
-		}
-		
-		#lovable-badge-cta:focus-visible,
-		#lovable-badge-close:focus-visible {
-			outline-width: 3px;
-		}
-	}
-</style>
-<script defer src="/~flock.js" data-proxy-url="/~api/analytics"></script><script defer src="/__l5e/events.js" data-artifact-kind="dwl_content_hash" data-artifact-id="306bb0a74e7e864d5418ac722e81fa7b360d31dcbc0c97d05e863498e4a746e9" data-commit-sha="c9fb6faec7cf0359167835128bd7097ebc60423a" data-context-token="v1.eyJwcm9qZWN0X2lkIjoiZjc5MGM5NjktMGIxNC00MzNkLTliZTYtOGM5NDU2ZWM5YmYwIiwiYXJ0aWZhY3Rfa2luZCI6ImR3bF9jb250ZW50X2hhc2giLCJhcnRpZmFjdF9pZCI6IjMwNmJiMGE3NGU3ZTg2NGQ1NDE4YWM3MjJlODFmYTdiMzYwZDMxZGNiYzBjOTdkMDVlODYzNDk4ZTRhNzQ2ZTkiLCJjb21taXRfc2hhIjoiYzlmYjZmYWVjN2NmMDM1OTE2NzgzNTEyOGJkNzA5N2ViYzYwNDIzYSIsImV4cCI6MTc4MjA5NzY3NX0.d86kZP8IwPfDdmO73i44AGHITqrohR1X1mAbUubN8Po" data-replay="rrweb" data-replay-sample-rate="0.1" data-replay-crash-sample-rate="0.1" data-replay-url="/__l5e/replay" data-replay-script-url="/__l5e/rrweb-record.js?__l5e_v=0.1.2-error-event-hardening"></script></head><body><!--$--><!--$--><!--/$--><script>(function(t){let s;try{s=JSON.parse(sessionStorage.getItem(t.storageKey)||"{}")}catch(e){console.error(e);return}const c=t.key||window.history.state?.__TSR_key,r=c?s[c]:void 0;if(t.shouldScrollRestoration&&r&&typeof r=="object"&&Object.keys(r).length>0){for(const e in r){const o=r[e];if(!o||typeof o!="object")continue;const l=o.scrollX,i=o.scrollY;if(!(!Number.isFinite(l)||!Number.isFinite(i))){if(e==="window")window.scrollTo({top:i,left:l,behavior:t.behavior});else if(e){let n;try{n=document.querySelector(e)}catch{continue}n&&(n.scrollLeft=l,n.scrollTop=i)}}}return}const a=window.location.hash.split("#",2)[1];if(a){const e=window.history.state?.__hashScrollIntoViewOptions??!0;if(e){const o=document.getElementById(a);o&&o.scrollIntoView(e)}return}window.scrollTo({top:0,left:0,behavior:t.behavior})})({"storageKey":"tsr-scroll-restoration-v1_3","shouldScrollRestoration":true});document.currentScript.remove()</script><!--/$--><script class="$tsr" id="$tsr-stream-barrier">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-BWwyZ2bF.js","/assets/useRouter-D-xeXV9i.js"],assets:$R[5]=[$R[6]={tag:"script",attrs:$R[7]={type:"module",async:!0},children:"import(\"/assets/index-BWwyZ2bF.js\")"}]},"/_authenticated":$R[8]={preloads:$R[9]=["/assets/route-QoAbEAHG.js"]},"/_authenticated/":$R[10]={preloads:$R[11]=["/assets/_authenticated-B7sPVayz.js","/assets/createLucideIcon-DA9T4tEA.js","/assets/gem-NZYLSdUs.js","/assets/use-auth-CV_RyXji.js"]}}},matches:$R[12]=[$R[13]={i:"__root__",u:1782094075628,s:"success",ssr:!0},$R[14]={i:"_authenticated",u:1782094075628,s:"pending",ssr:!1},$R[15]={i:"_authenticated",u:1782094075628,s:"pending",ssr:!1}],lastMatchId:"_authenticated"})($R["tsr"]);$_TSR.e();document.currentScript.remove()</script><script type="module" async="">import("/assets/index-BWwyZ2bF.js")</script>
-<aside
-	id="lovable-badge"
-	role="complementary"
-	dir="ltr"
-	lang="en"
-	aria-label="Edit with Lovable">
-	<a
-		id="lovable-badge-cta" 
-		target="_blank" 
-		href="https://lovable.dev/projects/f790c969-0b14-433d-9be6-8c9456ec9bf0?utm_source=lovable-badge"
-		rel="noopener nofollow"
-		aria-label="Edit with Lovable">
-		<span id="lovable-badge-text">Edit with</span>
-		<svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">
-  <path fill="#FCFBF8" fill-rule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clip-rule="evenodd"/>
-  <path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z"/>
-  <path fill="url(#a)" fill-rule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clip-rule="evenodd"/>
-  <defs>
-    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse">
-      <stop offset=".106" stop-color="#FE7B02"/>
-      <stop offset=".394" stop-color="#FE3F21"/>
-      <stop offset=".608" stop-color="#F858BC"/>
-      <stop offset=".929" stop-color="#575ECF"/>
-    </radialGradient>
-  </defs>
-</svg>
+.theme-aurora {
+  --background: oklch(0.97 0.02 180);
+  --foreground: oklch(0.22 0.06 200);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.06 200);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.06 200);
+  --primary: oklch(0.6 0.18 180);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.03 180);
+  --secondary-foreground: oklch(0.3 0.08 200);
+  --muted: oklch(0.96 0.02 180);
+  --muted-foreground: oklch(0.5 0.05 195);
+  --accent: oklch(0.72 0.18 150);
+  --accent-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.03 180);
+  --input: oklch(0.93 0.025 180);
+  --ring: oklch(0.6 0.18 180);
+  --brand-blue: oklch(0.6 0.18 180);
+  --brand-cyan: oklch(0.78 0.16 150);
+  --gradient-brand: linear-gradient(135deg, oklch(0.6 0.18 180), oklch(0.72 0.18 150), oklch(0.65 0.2 280));
+  --gradient-brand-soft: linear-gradient(135deg, oklch(0.6 0.18 180 / 0.12), oklch(0.72 0.18 150 / 0.12));
+  --shadow-soft: 0 8px 24px -8px oklch(0.6 0.18 180 / 0.28);
+  --shadow-card: 0 4px 16px -6px oklch(0.4 0.1 200 / 0.15);
+  --shadow-glow: 0 0 0 3px oklch(0.6 0.18 180 / 0.22), 0 12px 28px -10px oklch(0.72 0.18 150 / 0.4);
+}
 
+.theme-gold {
+  --background: oklch(0.12 0.02 70);
+  --foreground: oklch(0.96 0.05 85);
+  --card: oklch(0.18 0.03 75);
+  --card-foreground: oklch(0.96 0.05 85);
+  --popover: oklch(0.18 0.03 75);
+  --popover-foreground: oklch(0.96 0.05 85);
+  --primary: oklch(0.82 0.16 85);
+  --primary-foreground: oklch(0.15 0.03 75);
+  --secondary: oklch(0.24 0.04 75);
+  --secondary-foreground: oklch(0.96 0.05 85);
+  --muted: oklch(0.22 0.03 75);
+  --muted-foreground: oklch(0.75 0.06 85);
+  --accent: oklch(0.7 0.14 65);
+  --accent-foreground: oklch(0.15 0.03 75);
+  --border: oklch(0.3 0.06 80);
+  --input: oklch(0.26 0.04 78);
+  --ring: oklch(0.82 0.16 85);
+  --brand-blue: oklch(0.82 0.16 85);
+  --brand-cyan: oklch(0.7 0.14 65);
+  --gradient-brand: linear-gradient(135deg, oklch(0.85 0.16 90), oklch(0.65 0.14 60));
+  --gradient-brand-soft: linear-gradient(135deg, oklch(0.85 0.16 90 / 0.15), oklch(0.65 0.14 60 / 0.15));
+  --shadow-soft: 0 8px 24px -8px oklch(0.82 0.16 85 / 0.35);
+  --shadow-card: 0 4px 16px -6px oklch(0 0 0 / 0.5);
+  --shadow-glow: 0 0 0 3px oklch(0.82 0.16 85 / 0.3), 0 12px 28px -10px oklch(0.82 0.16 85 / 0.45);
+}
 
-	</a>
-	
-	<span id="lovable-badge-divider" aria-hidden="true"></span>
-	
-	<button 
-		id="lovable-badge-close"
-		aria-label="Dismiss"
-		title="Dismiss"
-		type="button">
-		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
-			<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z"/>
-		</svg>
-	</button>
-</aside>
-<script>
-	// Don't show the lovable-badge if the page is in an iframe or if it's being rendered by puppeteer (screenshot service)
-	if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
-		var badge = document.getElementById('lovable-badge');
-		if (badge) {
-			badge.style.display = 'none';
-		}
-	}
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
 
-	// Add click event listener to close button with animation
-	var closeButton = document.getElementById('lovable-badge-close');
-	if (closeButton) {
-		closeButton.addEventListener('click', function(event) {
-			event.preventDefault();
-			event.stopPropagation();
-			var badge = document.getElementById('lovable-badge');
-			if (badge) {
-				badge.classList.add('closing');
-				setTimeout(function() {
-					if (badge) {
-						badge.style.display = 'none';
-					}
-				}, 240);
-			}
-		});
-	}
-</script>
-</body></html>
-<aside id="lovable-badge">
-...
-</aside>
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
