@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ASPIRANTS. SHOP - Mobile Gaming Top-Up</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -18,7 +18,11 @@
     <header class="header">
         <div class="header-container">
             <div class="logo">
-                <h1>ASPIRANTS.<span>SHOP</span></h1>
+                <div class="logo-icon">AS</div>
+                <div class="logo-text">
+                    <h1>ASPIRANTS.</h1>
+                    <span class="logo-subtitle">SHOP</span>
+                </div>
             </div>
             <button class="menu-btn" id="menuBtn">
                 <i class="fas fa-bars"></i>
@@ -28,14 +32,15 @@
 
     <!-- MAIN CONTAINER -->
     <main class="container">
-        <!-- BANNER SLIDER -->
-        <section class="banner-section">
-            <div class="banner-slider">
-                <div class="banner-slide active">
-                    <div class="banner-content">
-                        <h2>Premium Gaming Top-Ups</h2>
-                        <p>Instant Delivery • Secure Payment</p>
-                    </div>
+        <!-- HERO BANNER -->
+        <section class="hero-banner">
+            <div class="hero-content">
+                <h2>ASPIRANTS. SHOP</h2>
+                <p>Trusted by Indian gamers</p>
+                <div class="hero-badges">
+                    <span class="badge">Exclusive Skins</span>
+                    <span class="badge">Limited Time</span>
+                    <span class="badge">Unlock Future</span>
                 </div>
             </div>
         </section>
@@ -47,86 +52,68 @@
                     <i class="fas fa-gamepad"></i>
                 </div>
                 <div class="game-details">
-                    <h3>Mobile Legends: Bang Bang (India)</h3>
-                    <p class="badge-text">⚡ Fast Delivery</p>
-                    <p class="badge-text">🔒 Secure Payments</p>
-                    <p class="region-note">🌍 India & Brazil Servers Only</p>
+                    <h3>Mobile Legends: Bang Bang</h3>
+                    <p class="badge-text">⚡ Fast delivery</p>
+                    <p class="badge-text">🔒 Secure payments</p>
+                    <p class="region-note">Available for <strong>India & Brazil</strong> servers only.</p>
                 </div>
             </div>
-            <button class="btn-primary-gradient">Select Game</button>
-        </section>
-
-        <!-- CATEGORY SELECTION -->
-        <section class="category-section">
-            <h3 class="section-title">Select Pack Type</h3>
-            <div class="category-cards">
-                <div class="category-card active" data-category="small">
-                    <i class="fas fa-gem"></i>
-                    <span>Small Packs</span>
-                </div>
-                <div class="category-card" data-category="medium">
-                    <i class="fas fa-crown"></i>
-                    <span>Medium Packs</span>
-                </div>
-                <div class="category-card" data-category="large">
-                    <i class="fas fa-star"></i>
-                    <span>Large Packs</span>
-                </div>
-                <div class="category-card" data-category="bonus">
-                    <i class="fas fa-gift"></i>
-                    <span>Bonus Packs</span>
-                </div>
-                <div class="category-card" data-category="special">
-                    <i class="fas fa-zap"></i>
-                    <span>Special</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- PACKAGE SELECTION GRID -->
-        <section class="package-section">
-            <h3 class="section-title">Select Your Pack</h3>
-            <div class="package-grid" id="packageGrid">
-                <!-- Packages will be dynamically inserted here -->
-            </div>
+            <button class="btn-primary-gradient">Start Top-Up ></button>
         </section>
 
         <!-- ACCOUNT DETAILS FORM -->
         <section class="account-section">
-            <h3 class="section-title">Enter Account Details</h3>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Enter Account Details</h3>
+            </div>
             <form class="account-form" id="accountForm">
                 <div class="form-group">
-                    <label for="gameId">Game ID</label>
-                    <input type="text" id="gameId" placeholder="Enter your Game ID" required>
+                    <label for="gameId">GAME ID</label>
+                    <input type="text" id="gameId" placeholder="e.g. 123456789" required>
                 </div>
                 <div class="form-group">
-                    <label for="serverId">Server ID</label>
-                    <input type="text" id="serverId" placeholder="Enter your Server ID" required>
+                    <label for="serverId">SERVER ID</label>
+                    <input type="text" id="serverId" placeholder="e.g. 2001" required>
                 </div>
-                <div class="form-group">
-                    <label for="mobileNumber">Mobile Number</label>
+                <div class="form-group mobile-only">
+                    <label for="mobileNumber">MOBILE NUMBER</label>
                     <input type="tel" id="mobileNumber" placeholder="Enter your mobile number" required>
                 </div>
             </form>
         </section>
 
+        <!-- PACKAGE SELECTION GRID -->
+        <section class="package-section">
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Select a Pack</h3>
+            </div>
+            <div class="package-grid" id="packageGrid">
+                <!-- Packages will be dynamically inserted here -->
+            </div>
+        </section>
+
         <!-- PAYMENT SELECTION -->
         <section class="payment-section">
-            <h3 class="section-title">Choose Payment Method</h3>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Payment Method</h3>
+            </div>
             <div class="payment-options">
                 <div class="payment-card active" data-payment="upi">
                     <div class="payment-icon">
-                        <i class="fas fa-mobile-alt"></i>
+                        <i class="fas fa-qrcode"></i>
                     </div>
-                    <h4>UPI / QR Code</h4>
-                    <p>Instant & Secure</p>
+                    <h4>UPI / QR</h4>
+                    <p>Pay instantly via any UPI app</p>
                 </div>
-                <div class="payment-card" data-payment="whatsapp">
+                <div class="payment-card" data-payment="wallet">
                     <div class="payment-icon">
-                        <i class="fab fa-whatsapp"></i>
+                        <i class="fas fa-wallet"></i>
                     </div>
-                    <h4>WhatsApp</h4>
-                    <p>Direct Contact</p>
+                    <h4>Wallet Transfer</h4>
+                    <p>Direct UPI ID transfer</p>
                 </div>
             </div>
 
@@ -140,7 +127,7 @@
                         </div>
                     </div>
                     <div class="upi-id-box">
-                        <p class="label">UPI ID:</p>
+                        <p class="label">UPI ID</p>
                         <div class="upi-display">
                             <span id="upiDisplay">tamnalai@ptaxis</span>
                             <button type="button" class="copy-btn" onclick="copyToClipboard('tamnalai@ptaxis')">
@@ -148,9 +135,10 @@
                             </button>
                         </div>
                     </div>
-                    <div class="payment-id-box">
-                        <p class="label">Payment ID:</p>
-                        <p class="payment-id" id="paymentId">#ASP-2026-000001</p>
+                    <p class="payment-instruction">Pay the exact pack amount, then paste your UPI reference / transaction ID below.</p>
+                    <div class="payment-id-input">
+                        <p class="label">PAYMENT REFERENCE / TRANSACTION ID</p>
+                        <input type="text" placeholder="e.g. 4567XXXXXX" id="transactionId">
                     </div>
                 </div>
             </div>
@@ -158,66 +146,64 @@
 
         <!-- ORDER SUMMARY -->
         <section class="summary-section">
-            <h3 class="section-title">Order Summary</h3>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Order Summary</h3>
+            </div>
             <div class="summary-card">
                 <div class="summary-item">
-                    <span class="summary-label">Selected Pack:</span>
-                    <span class="summary-value" id="summaryPack">Select a pack</span>
+                    <span class="summary-label">Selected Pack</span>
+                    <span class="summary-value" id="summaryPack">—</span>
                 </div>
                 <div class="summary-item">
-                    <span class="summary-label">Total Price:</span>
-                    <span class="summary-value highlight" id="summaryPrice">₹0</span>
+                    <span class="summary-label">Total Price</span>
+                    <span class="summary-value highlight" id="summaryPrice">—</span>
                 </div>
                 <div class="summary-item">
-                    <span class="summary-label">Payment Method:</span>
-                    <span class="summary-value" id="summaryPayment">UPI</span>
+                    <span class="summary-label">Payment Mode</span>
+                    <span class="summary-value" id="summaryPayment">UPI / QR</span>
                 </div>
-                <div class="divider"></div>
-                <div class="summary-item total">
-                    <span class="summary-label">Amount to Pay:</span>
-                    <span class="summary-value total-price" id="totalAmount">₹0</span>
-                </div>
+                <button class="btn-confirm" id="checkoutBtn" onclick="proceedToPayment()">
+                    <i class="fas fa-check"></i> Confirm Order on WhatsApp
+                </button>
+                <p class="confirm-info">You'll be redirected to WhatsApp with your order pre-filled.</p>
             </div>
-        </section>
-
-        <!-- FINAL ACTION BUTTON -->
-        <section class="action-section">
-            <button class="btn-checkout" id="checkoutBtn" onclick="proceedToPayment()">
-                <i class="fas fa-arrow-right"></i> Proceed to Payment
-            </button>
         </section>
 
         <!-- TRUST INFO -->
         <section class="trust-section">
-            <h3 class="section-title">Why Choose Us?</h3>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Why ASPIRANTS. SHOP</h3>
+            </div>
             <div class="trust-grid">
                 <div class="trust-card">
                     <div class="trust-icon">
                         <i class="fas fa-shield-alt"></i>
                     </div>
                     <h4>100% Secure</h4>
-                    <p>Protected transactions</p>
+                    <p>Verified manual delivery</p>
                 </div>
                 <div class="trust-card">
                     <div class="trust-icon">
                         <i class="fas fa-bolt"></i>
                     </div>
-                    <h4>Fast Delivery</h4>
-                    <p>Quick processing</p>
+                    <h4>Quick Refills</h4>
+                    <p>Most orders < 10 min</p>
                 </div>
                 <div class="trust-card">
                     <div class="trust-icon">
                         <i class="fas fa-credit-card"></i>
                     </div>
-                    <h4>Multiple Payment</h4>
-                    <p>Various payment modes</p>
+                    <h4>UPI & QR</h4>
+                    <p>All major UPI apps</p>
                 </div>
                 <div class="trust-card">
                     <div class="trust-icon">
                         <i class="fas fa-headset"></i>
                     </div>
                     <h4>24/7 Support</h4>
-                    <p>Always here to help</p>
+                    <p>On WhatsApp and...</p>
                 </div>
             </div>
         </section>
@@ -227,32 +213,9 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-brand">
-                <h3>ASPIRANTS.<span>SHOP</span></h3>
-                <p>India & Brazil Gaming Top-Ups</p>
-                <p class="location">📍 India & Brazil</p>
-            </div>
-            <div class="footer-contact">
-                <h4>Quick Links</h4>
-                <a href="tel:+919862277104" class="contact-link">
-                    <i class="fas fa-phone"></i> Call Us
-                </a>
-                <a href="https://wa.me/919862277104" target="_blank" class="contact-link">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
-                </a>
-            </div>
-            <div class="footer-socials">
-                <h4>Connect</h4>
-                <div class="social-icons">
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-facebook"></i>
-                    </a>
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                </div>
+                <h3>ASPIRANTS. SHOP</h3>
+                <p>Premium Gaming Top-Ups</p>
+                <p class="location">📍 Service in India & Brazil</p>
             </div>
         </div>
         <div class="footer-bottom">
